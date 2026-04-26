@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calidad y Seguridad del Paciente · Aterym Alta Gracia</title>
+<meta name="description" content="Único centro de diálisis de Córdoba acreditado en calidad y seguridad del paciente por el ITAES (2023-2026). Conocé nuestro compromiso y las metas internacionales que nos guían.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ec; --bg-deep:#ebe6de; --bg-card:#efeae2;
+  --ink:#1a2332; --ink-soft:#4a5668; --muted:#8a8578;
+  --accent:#3a5a7c; --accent-deep:#2a4560; --accent-tint:#e4ecf3;
+  --line:rgba(26,35,50,0.12); --line-soft:rgba(26,35,50,0.07);
+  --aterym:#00aeea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg); color:var(--ink); font-weight:300; line-height:1.6;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  position:relative; overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 15% 20%,rgba(58,90,124,.04) 0%,transparent 50%),radial-gradient(circle at 85% 80%,rgba(58,90,124,.03) 0%,transparent 50%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");opacity:.06;mix-blend-mode:multiply}
+
+/* === NAV === */
+.nav{position:sticky;top:0;z-index:100;background:rgba(26,35,50,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:1.1rem clamp(1.25rem,4vw,2.5rem);display:flex;justify-content:space-between;align-items:center;gap:2rem}
+.nav-logo{height:38px;width:auto}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:rgba(244,241,236,.75);font-size:.82rem;font-weight:400;letter-spacing:.04em;transition:color .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--bg)}
+.nav-cta{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.1rem;background:var(--accent);color:var(--bg)!important;border-radius:2px;font-weight:500!important;font-size:.78rem!important;letter-spacing:.06em!important;text-transform:uppercase;transition:background .25s}
+.nav-cta:hover{background:var(--accent-deep)}
+.nav-toggle{display:none;background:transparent;border:none;color:var(--bg);cursor:pointer;padding:.5rem}
+.nav-toggle svg{width:22px;height:22px}
+@media (max-width:780px){
+  .nav-links{display:none}
+  .nav-links.mobile-show{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--ink);padding:1.25rem;gap:1rem;border-bottom:1px solid rgba(255,255,255,.08);align-items:flex-start}
+  .nav-toggle{display:block}
+}
+
+/* === HERO === */
+.hero{position:relative;z-index:2;min-height:78vh;min-height:78dvh;display:grid;align-items:center;padding:clamp(3rem,8vw,5rem) clamp(1.25rem,4vw,2.5rem);overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;background:url('https://aterym.com/wp-content/uploads/2026/03/003-Aterym-Jornadas-de-Calidad-2024-1-1024x683.webp') center/cover}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,35,50,.6) 0%,rgba(26,35,50,.85) 60%,rgba(26,35,50,.95) 100%)}
+.hero-inner{max-width:1280px;margin:0 auto;width:100%;position:relative;z-index:1;color:var(--bg)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.65rem;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin-bottom:1.75rem;opacity:.9;animation:fadeDown .9s ease-out both}
+.hero-eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--bg);position:relative}
+.hero-eyebrow .pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--bg);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3.5);opacity:0}}
+.hero h1{font-weight:200;font-size:clamp(2.4rem,6.5vw,4.8rem);letter-spacing:-.035em;line-height:1.05;margin-bottom:1.5rem;max-width:24ch;animation:fadeUp 1s ease-out .2s both}
+.hero h1 strong{font-weight:500;color:var(--accent-tint)}
+.hero-sub{font-size:clamp(1rem,1.4vw,1.1rem);font-weight:300;letter-spacing:.01em;opacity:.85;max-width:50ch;line-height:1.65;animation:fadeUp 1s ease-out .35s both}
+
+/* === BOTONES === */
+.btn{display:inline-flex;align-items:center;gap:.75rem;padding:1rem 1.75rem;font-size:.82rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;transition:all .3s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;cursor:pointer;border:none;font-family:inherit}
+.btn svg{width:15px;height:15px;transition:transform .3s}
+.btn:hover svg{transform:translateX(4px)}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-dark::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateX(-101%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.btn-dark span,.btn-dark svg{position:relative;z-index:1}
+.btn-dark:hover::before{transform:translateX(0)}
+.btn-dark:hover{transform:translateY(-2px)}
+.btn-light{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-light:hover{background:rgba(26,35,50,.04);border-color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--bg);border:1px solid rgba(244,241,236,.35)}
+.btn-ghost:hover{border-color:var(--bg);background:rgba(244,241,236,.08)}
+
+/* === SECTION === */
+.section{position:relative;z-index:2;padding:clamp(4rem,10vw,7rem) clamp(1.25rem,4vw,2.5rem)}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-inner.wide{max-width:1280px}
+.section-inner.narrow{max-width:880px}
+.section-header{text-align:center;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.section-eyebrow{display:inline-block;font-size:.72rem;font-weight:600;color:var(--accent);letter-spacing:.22em;text-transform:uppercase;margin-bottom:1rem}
+.section-title{font-weight:200;font-size:clamp(1.9rem,4.2vw,3rem);color:var(--ink);letter-spacing:-.03em;line-height:1.1;max-width:24ch;margin:0 auto}
+.section-title strong{font-weight:500;color:var(--accent)}
+.section-sub{font-size:1rem;color:var(--ink-soft);max-width:54ch;margin:1.25rem auto 0;font-weight:300;line-height:1.65}
+.section.alt{background:var(--bg-deep);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+
+/* === CITA DESTACADA === */
+.quote-section{padding:clamp(4rem,8vw,6rem) clamp(1.25rem,4vw,2.5rem);position:relative;z-index:2}
+.quote-block{max-width:880px;margin:0 auto;text-align:center;position:relative}
+.quote-block::before{content:'"';position:absolute;top:-3rem;left:50%;transform:translateX(-50%);font-weight:200;font-size:8rem;color:var(--accent);opacity:.18;line-height:1;font-family:Georgia,serif}
+.quote-block p{font-weight:200;font-size:clamp(1.3rem,2.6vw,2.05rem);color:var(--ink);letter-spacing:-.02em;line-height:1.4;font-style:italic;margin-bottom:2rem;position:relative;z-index:1}
+.quote-block p em{font-style:italic;color:var(--accent);font-weight:400}
+.quote-block cite{display:inline-flex;align-items:center;gap:.85rem;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);font-style:normal}
+.quote-block cite::before,.quote-block cite::after{content:"";width:32px;height:1px;background:var(--line)}
+
+/* === VIDEO === */
+.video-section{position:relative;z-index:2;padding:clamp(3rem,8vw,6rem) clamp(1.25rem,4vw,2.5rem);background:var(--ink);color:var(--bg);overflow:hidden}
+.video-section::before{content:"";position:absolute;top:-30%;right:-20%;width:60%;height:160%;background:radial-gradient(circle,rgba(58,90,124,.18) 0%,transparent 60%);pointer-events:none}
+.video-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.video-header{text-align:center;margin-bottom:clamp(2rem,4vw,3rem)}
+.video-eyebrow{display:inline-block;font-size:.72rem;font-weight:600;color:var(--accent-tint);letter-spacing:.22em;text-transform:uppercase;margin-bottom:1rem;opacity:.9}
+.video-title{font-weight:200;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.03em;line-height:1.15;max-width:24ch;margin:0 auto;color:var(--bg)}
+.video-title strong{font-weight:500;color:var(--accent-tint)}
+.video-sub{font-size:.95rem;color:rgba(244,241,236,.7);max-width:50ch;margin:1.25rem auto 0;font-weight:300;line-height:1.65}
+.video-frame{position:relative;aspect-ratio:16/9;border-radius:2px;overflow:hidden;background:#000;border:1px solid rgba(244,241,236,.12);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-meta{margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:rgba(244,241,236,.6);font-weight:300}
+.video-meta a{color:var(--accent-tint);font-weight:500;letter-spacing:.04em;display:inline-flex;align-items:center;gap:.4rem;transition:opacity .25s}
+.video-meta a:hover{opacity:.8}
+.video-meta svg{width:13px;height:13px}
+
+/* === ACREDITACIÓN === */
+.acred{position:relative;z-index:2;background:var(--ink);color:var(--bg);padding:clamp(4rem,8vw,6rem) clamp(1.25rem,4vw,2.5rem);overflow:hidden;border-top:1px solid rgba(244,241,236,.08)}
+.acred::before{content:"ITAES";position:absolute;font-weight:200;font-size:28rem;line-height:.8;right:-3rem;bottom:-5rem;color:rgba(244,241,236,.04);pointer-events:none;letter-spacing:-.05em}
+.acred-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(2.5rem,5vw,4rem);align-items:center;position:relative;z-index:1}
+.acred-eyebrow{display:inline-block;font-size:.72rem;font-weight:600;color:var(--accent-tint);letter-spacing:.22em;text-transform:uppercase;margin-bottom:1.25rem;opacity:.85}
+.acred h2{font-weight:200;font-size:clamp(1.8rem,4vw,2.75rem);letter-spacing:-.03em;line-height:1.15;margin-bottom:1.5rem;max-width:22ch}
+.acred h2 em{font-style:italic;font-weight:300;color:var(--accent-tint)}
+.acred p{font-weight:300;line-height:1.75;opacity:.8;margin-bottom:1.5rem;max-width:52ch}
+.acred-badge{background:rgba(244,241,236,.06);border:1px solid rgba(244,241,236,.12);border-radius:2px;padding:2.5rem 2rem;text-align:center;backdrop-filter:blur(4px)}
+.acred-badge img{height:80px;width:auto;margin:0 auto 1.5rem;filter:brightness(0) invert(1);opacity:.95}
+.acred-badge .vigencia{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-bottom:.5rem}
+.acred-badge strong{display:block;font-size:1.05rem;font-weight:500;letter-spacing:.02em}
+@media (max-width:900px){.acred-grid{grid-template-columns:1fr}}
+
+/* === METAS === */
+.metas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem}
+.meta-card{background:var(--bg);border:1px solid var(--line-soft);border-radius:2px;padding:2.25rem 1.85rem;display:flex;flex-direction:column;gap:1rem;transition:all .3s;position:relative;overflow:hidden;min-height:280px}
+.meta-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.meta-card:hover{border-color:var(--accent);transform:translateY(-3px);background:var(--bg-card)}
+.meta-card:hover::before{transform:scaleY(1)}
+.meta-num{font-weight:200;font-size:2.6rem;line-height:1;color:var(--accent);letter-spacing:-.04em;margin-bottom:.25rem;font-variant-numeric:tabular-nums}
+.meta-icon{width:52px;height:52px;background:var(--accent-tint);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;margin-bottom:.5rem}
+.meta-icon svg{width:24px;height:24px}
+.meta-card h4{font-size:1.05rem;font-weight:500;color:var(--ink);line-height:1.35;letter-spacing:-.005em;margin-bottom:.4rem}
+.meta-card p{font-size:.88rem;color:var(--ink-soft);font-weight:300;line-height:1.6;margin-top:auto}
+@media (max-width:900px){.metas-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.metas-grid{grid-template-columns:1fr}}
+
+/* === ¿QUÉ ES ITAES? === */
+.what-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start;margin-top:1.5rem}
+.what-text p{font-size:1rem;color:var(--ink-soft);font-weight:300;line-height:1.75;margin-bottom:1.25rem}
+.what-text p strong{color:var(--ink);font-weight:500}
+.what-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.what-stat{background:var(--bg);border:1px solid var(--line-soft);border-radius:2px;padding:1.75rem 1.5rem;text-align:left;position:relative;overflow:hidden}
+.what-stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.what-stat .num{font-weight:200;font-size:2.6rem;color:var(--accent);letter-spacing:-.04em;line-height:1;margin-bottom:.4rem;font-variant-numeric:tabular-nums}
+.what-stat .label{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);line-height:1.4}
+@media (max-width:780px){.what-grid{grid-template-columns:1fr}}
+
+/* === JORNADA === */
+.jornada{position:relative;z-index:2;padding:0;overflow:hidden}
+.jornada-grid{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:520px}
+.jornada-image{position:relative;overflow:hidden;min-height:380px}
+.jornada-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) brightness(.97);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.jornada:hover .jornada-image img{transform:scale(1.04)}
+.jornada-image::after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,rgba(26,35,50,.2) 0%,transparent 50%)}
+.jornada-content{background:var(--ink);color:var(--bg);padding:clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,4rem);display:flex;flex-direction:column;justify-content:center}
+.jornada-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-tint);opacity:.85;margin-bottom:1.25rem;display:block}
+.jornada h2{font-weight:200;font-size:clamp(1.9rem,3.8vw,2.6rem);letter-spacing:-.03em;line-height:1.15;margin-bottom:1.25rem}
+.jornada h2 strong{font-weight:500;color:var(--accent-tint)}
+.jornada p{font-weight:300;line-height:1.7;opacity:.85;margin-bottom:2rem;max-width:42ch;font-size:.95rem}
+.jornada-meta{display:flex;flex-direction:column;gap:.6rem;margin-bottom:2rem;font-size:.85rem;opacity:.75}
+.jornada-meta div{display:flex;align-items:center;gap:.75rem}
+.jornada-meta svg{width:16px;height:16px;flex-shrink:0;color:var(--accent-tint);opacity:.85}
+@media (max-width:900px){
+  .jornada-grid{grid-template-columns:1fr;min-height:auto}
+  .jornada-image{min-height:300px;aspect-ratio:16/10}
+}
+
+/* === GALERÍA JORNADAS === */
+.jornada-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.gal-item{aspect-ratio:4/3;overflow:hidden;border-radius:2px;background:var(--bg-card);position:relative}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1);filter:saturate(.92)}
+.gal-item:hover img{transform:scale(1.05)}
+@media (max-width:780px){.jornada-gallery{grid-template-columns:1fr}}
+
+/* === DOCUMENTOS === */
+.docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:2rem}
+.doc-card{background:var(--bg);border:1px solid var(--line-soft);border-radius:2px;padding:2rem 2rem 1.75rem;display:flex;align-items:flex-start;gap:1.25rem;transition:all .3s;position:relative;overflow:hidden;color:var(--ink)}
+.doc-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.doc-card:hover{border-color:var(--accent);transform:translateY(-2px);background:var(--bg-card)}
+.doc-card:hover::before{transform:scaleY(1)}
+.doc-icon{width:48px;height:48px;background:var(--accent-tint);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0}
+.doc-icon svg{width:22px;height:22px}
+.doc-info{flex:1}
+.doc-info .doc-tag{font-size:.65rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem;display:block}
+.doc-info h4{font-size:1.05rem;font-weight:500;color:var(--ink);letter-spacing:-.01em;line-height:1.3;margin-bottom:.4rem}
+.doc-info p{font-size:.82rem;color:var(--ink-soft);font-weight:300;line-height:1.55;margin-bottom:.85rem}
+.doc-info .doc-link{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:.5rem;transition:gap .25s}
+.doc-card:hover .doc-link{gap:.85rem}
+.doc-link svg{width:13px;height:13px}
+@media (max-width:780px){.docs-grid{grid-template-columns:1fr}}
+
+/* === FOOTER === */
+footer{background:var(--ink);color:var(--bg);padding:clamp(3rem,6vw,5rem) clamp(1.25rem,4vw,2.5rem) 2rem;position:relative;z-index:2}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(244,241,236,.12)}
+.footer-logo img{height:42px;width:auto;margin-bottom:1.25rem}
+.footer-logo p{font-size:.88rem;opacity:.65;line-height:1.6;font-weight:300;max-width:32ch}
+.footer-col h4{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--bg);opacity:.5;margin-bottom:1.25rem}
+.footer-col ul{display:flex;flex-direction:column;gap:.6rem}
+.footer-col a,.footer-col span{color:var(--bg);font-size:.88rem;opacity:.8;font-weight:300;transition:opacity .25s}
+.footer-col a:hover{opacity:1}
+.footer-itaes{display:flex;align-items:center;gap:1rem;padding:1.25rem 0;margin-top:2rem;border-top:1px solid rgba(244,241,236,.08);border-bottom:1px solid rgba(244,241,236,.08)}
+.footer-itaes img{height:48px;width:auto;filter:brightness(0) invert(1);opacity:.85}
+.footer-itaes p{font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;font-size:.78rem;opacity:.5;flex-wrap:wrap;gap:1rem}
+.footer-socials{display:flex;gap:1.25rem}
+.footer-socials a{opacity:.7;transition:opacity .25s}
+.footer-socials a:hover{opacity:1}
+.footer-socials svg{width:18px;height:18px}
+@media (max-width:780px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:520px){
+  .footer-grid{grid-template-columns:1fr}
+  .footer-itaes{flex-direction:column;text-align:center;align-items:center}
+}
+
+/* === ANIMS === */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.fade-in.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+@media (max-width:640px){
+  .nav-inner{padding:.85rem 1.25rem}
+  .nav-logo{height:32px}
+  .hero{min-height:70vh;padding:4.5rem 1.25rem 3.5rem}
+  .hero h1{font-size:clamp(2rem,8.5vw,3.2rem)}
+  .section{padding:3.5rem 1.25rem}
+  .acred::before{font-size:14rem;right:-1rem;bottom:-2rem}
+  .quote-block::before{font-size:5rem;top:-2rem}
+  .quote-section,.video-section{padding:4rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============== NAV ============== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="aterym-home.html" aria-label="Aterym Alta Gracia"><img class="nav-logo" src="https://aterym.com/wp-content/uploads/2025/12/Logo-blanco-Aterym.webp" alt="Aterym Alta Gracia"></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="aterym-home.html">Home</a></li>
+      <li><a href="aterym-institucion.html">Institución</a></li>
+      <li><a href="aterym-calidad.html" class="active">Calidad</a></li>
+      <li><a href="https://aterym.com/2da-jornada-de-calidad/">Jornada</a></li>
+      <li><a class="nav-cta" href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('mobile-show')" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ============== HERO ============== -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span class="pulse"></span><span>En busca de la excelencia</span></div>
+    <h1>Compromiso con la <strong>calidad y seguridad</strong> del paciente</h1>
+    <p class="hero-sub">Nuestro objetivo primordial es lograr una atención con eficiencia, eficacia y efectividad, cumpliendo funciones de docencia, desarrollo y mejora continua.</p>
+  </div>
+</section>
+
+<!-- ============== CITA DESTACADA ============== -->
+<section class="quote-section">
+  <div class="quote-block">
+    <p>Único centro de diálisis de la provincia de Córdoba acreditado en <em>calidad y seguridad del paciente</em> por ITAES.</p>
+    <cite>Acreditación 2023 — 2026</cite>
+  </div>
+</section>
+
+<!-- ============== VIDEO INSTITUCIONAL ============== -->
+<section class="video-section" id="video">
+  <div class="video-inner">
+    <div class="video-header">
+      <span class="video-eyebrow">Video institucional</span>
+      <h2 class="video-title">Conocé Aterym <strong>Alta Gracia</strong></h2>
+      <p class="video-sub">Una mirada en primera persona a nuestro modo de trabajo, instalaciones y compromiso con cada paciente.</p>
+    </div>
+    <div class="video-frame fade-in">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/HDoHaJt7FrE?rel=0&modestbranding=1"
+        title="Aterym Alta Gracia · Video institucional"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    </div>
+    <div class="video-meta">
+      <span>Canal oficial · Aterym Alta Gracia</span>
+      <a href="https://www.youtube.com/channel/UCzpkJ-JIGyHBjWWgtDjTllw" target="_blank" rel="noopener">
+        <span>Ver más videos en YouTube</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ¿QUÉ ES ITAES? ============== -->
+<section class="section" id="que-es-itaes">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-eyebrow">Acreditación</span>
+      <h2 class="section-title">¿Qué significa estar acreditado por <strong>ITAES</strong>?</h2>
+      <p class="section-sub">Atención segura, verificada y con estándares de calidad reconocidos a nivel nacional e internacional.</p>
+    </div>
+    <div class="what-grid">
+      <div class="what-text">
+        <p>Estar acreditados por el <strong>ITAES</strong> (Instituto Técnico para la Acreditación de Establecimientos de Salud) significa que una institución cumple con estándares nacionales e internacionales de calidad y seguridad del paciente, verificados por un organismo externo, independiente y especializado.</p>
+        <p>Actualmente en Aterym Alta Gracia contamos con <strong>acreditación vigente hasta el 2026</strong> y seguimos mejorando nuestros procesos para lograr la reacreditación.</p>
+        <p>Esta certificación respalda nuestra forma de trabajar día a día: procesos claros, mejora continua y atención centrada en cada persona.</p>
+      </div>
+      <div class="what-stats">
+        <div class="what-stat">
+          <div class="num">06</div>
+          <div class="label">Metas internacionales</div>
+        </div>
+        <div class="what-stat">
+          <div class="num">2026</div>
+          <div class="label">Vigencia actual</div>
+        </div>
+        <div class="what-stat">
+          <div class="num">01</div>
+          <div class="label">Único centro de Córdoba</div>
+        </div>
+        <div class="what-stat">
+          <div class="num">+10</div>
+          <div class="label">Años de mejora continua</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== METAS INTERNACIONALES ============== -->
+<section class="section alt" id="metas">
+  <div class="section-inner wide">
+    <div class="section-header">
+      <span class="section-eyebrow">Nuestro trabajo cotidiano</span>
+      <h2 class="section-title">Metas internacionales de <strong>seguridad del paciente</strong>.</h2>
+      <p class="section-sub">Seis pilares verificados que orientan las decisiones clínicas y los procesos institucionales.</p>
+    </div>
+    <div class="metas-grid">
+      <article class="meta-card">
+        <span class="meta-num">01</span>
+        <div class="meta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h4>Identificar correctamente a los pacientes</h4>
+        <p>Doble verificación de identidad antes de cada procedimiento clínico, con protocolos claros y trazables.</p>
+      </article>
+      <article class="meta-card">
+        <span class="meta-num">02</span>
+        <div class="meta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h4>Mejorar la comunicación efectiva</h4>
+        <p>Comunicación clara entre el equipo de salud, el paciente y su familia, en cada etapa del tratamiento.</p>
+      </article>
+      <article class="meta-card">
+        <span class="meta-num">03</span>
+        <div class="meta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 14.5 4 21M14 7l-1.5 1.5M16.5 9.5 21 5"/><rect x="9" y="3" width="6" height="14" rx="3" transform="rotate(45 12 10)"/></svg></div>
+        <h4>Mejorar la seguridad de los medicamentos de alto riesgo</h4>
+        <p>Manejo riguroso de medicamentos de alto riesgo con doble control y registro permanente.</p>
+      </article>
+      <article class="meta-card">
+        <span class="meta-num">04</span>
+        <div class="meta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A5.2 5.2 0 0 1 12 5a5.2 5.2 0 0 1 8 5.2C20 17.5 12 22 12 22z"/><circle cx="12" cy="10" r="2"/></svg></div>
+        <h4>Reducir el riesgo de daño al paciente por caídas</h4>
+        <p>Evaluación constante del riesgo de caídas y adaptación del entorno para garantizar seguridad.</p>
+      </article>
+      <article class="meta-card">
+        <span class="meta-num">05</span>
+        <div class="meta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9h.01M15 9h.01M9 15s1 2 3 2 3-2 3-2"/></svg></div>
+        <h4>Minimizar el riesgo de infecciones</h4>
+        <p>Protocolos estrictos de higiene y prevención de infecciones relacionadas a la atención sanitaria.</p>
+      </article>
+      <article class="meta-card">
+        <span class="meta-num">06</span>
+        <div class="meta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6M14 12h6M10 8v8M14 8v8"/></svg></div>
+        <h4>Evitar errores de conexión de catéteres</h4>
+        <p>Verificación sistemática de conexiones para prevenir errores en la administración de tratamientos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ACREDITACIÓN BLOQUE ============== -->
+<section class="acred">
+  <div class="acred-grid">
+    <div>
+      <span class="acred-eyebrow">Acreditación ITAES</span>
+      <h2>Único centro de diálisis de Córdoba acreditado por <em>ITAES</em>.</h2>
+      <p>Cumplir con los estándares de ITAES nos compromete a una mejora continua: cada proceso es revisado, documentado y verificado periódicamente por un organismo independiente.</p>
+      <p>Es un reconocimiento al trabajo cotidiano del equipo y, sobre todo, a la confianza que depositan en nosotros nuestros pacientes y sus familias.</p>
+      <a class="btn btn-ghost" href="aterym-institucion.html" style="margin-top:.5rem">
+        <span>Conocer al equipo</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="acred-badge">
+      <img src="https://aterym.com/wp-content/uploads/2025/12/logo-itaes.png" alt="ITAES">
+      <div class="vigencia">Acreditación vigente</div>
+      <strong>2023 — 2026</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ============== JORNADA + GALERÍA ============== -->
+<section class="jornada">
+  <div class="jornada-grid">
+    <div class="jornada-image">
+      <img src="https://aterym.com/wp-content/uploads/2026/03/003-Aterym-Jornadas-de-Calidad-2024-1-1024x683.webp" alt="Jornada de Calidad y Seguridad del Paciente" loading="lazy">
+    </div>
+    <div class="jornada-content">
+      <span class="jornada-eyebrow">Jornadas de calidad</span>
+      <h2>Organizamos la <strong>1ra Jornada de Calidad</strong> del interior de Córdoba</h2>
+      <p>Un espacio de formación, intercambio de aprendizajes y avance colaborativo en prácticas clínicas seguras, junto a referentes nacionales e internacionales.</p>
+      <div class="jornada-meta">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Mayo de 2024</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Alta Gracia, Córdoba</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Equipos de salud y referentes</span></div>
+      </div>
+      <a class="btn btn-ghost" href="https://aterym.com/2da-jornada-de-calidad/" target="_blank" rel="noopener">
+        <span>2da Jornada · 2026</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== GALERÍA ============== -->
+<section class="section">
+  <div class="section-inner wide">
+    <div class="section-header">
+      <span class="section-eyebrow">Memoria</span>
+      <h2 class="section-title">Imágenes de las <strong>jornadas anteriores</strong>.</h2>
+    </div>
+    <div class="jornada-gallery">
+      <div class="gal-item"><img src="https://aterym.com/wp-content/uploads/2026/03/003-Aterym-Jornadas-de-Calidad-2024-1-1024x683.webp" alt="Jornada 2024" loading="lazy"></div>
+      <div class="gal-item"><img src="https://aterym.com/wp-content/uploads/2026/03/Jornada-de-Calidad-Aterym-Alta-Gracia-25-1024x682.webp" alt="Jornada 2024" loading="lazy"></div>
+      <div class="gal-item"><img src="https://aterym.com/wp-content/uploads/2026/03/133-Aterym-Jornadas-de-Calidad-2024-1024x683.webp" alt="Jornada 2024" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== DOCUMENTOS ============== -->
+<section class="section alt" id="documentos">
+  <div class="section-inner narrow">
+    <div class="section-header">
+      <span class="section-eyebrow">Documentación</span>
+      <h2 class="section-title">Documentos de referencia <strong>institucional</strong>.</h2>
+      <p class="section-sub">Material disponible para pacientes, familias y profesionales que quieran conocer en profundidad nuestro marco normativo.</p>
+    </div>
+    <div class="docs-grid">
+      <a href="https://aterym.com/wp-content/uploads/2026/03/aterym_codigo_de_etica_2021.pdf.pdf" class="doc-card" target="_blank" rel="noopener">
+        <div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg></div>
+        <div class="doc-info">
+          <span class="doc-tag">Institucional</span>
+          <h4>Código de Ética</h4>
+          <p>Marco que regula los principios y conducta del equipo profesional de Aterym Alta Gracia.</p>
+          <span class="doc-link">
+            <span>Descargar PDF</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </a>
+      <a href="https://aterym.com/wp-content/uploads/2026/03/Derechos-y-Deberes-de-los-pacientes-Aterym-Alta-Gracia-1.pdf" class="doc-card" target="_blank" rel="noopener">
+        <div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
+        <div class="doc-info">
+          <span class="doc-tag">Ley 26.529</span>
+          <h4>Derechos y deberes del paciente</h4>
+          <p>Documento que establece los derechos y deberes de los pacientes en el ámbito de la salud.</p>
+          <span class="doc-link">
+            <span>Descargar PDF</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer id="contacto">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <img src="https://aterym.com/wp-content/uploads/2025/12/Logo-blanco-Aterym.webp" alt="Aterym Alta Gracia">
+        <p>Centro de nefrología y hemodiálisis en Alta Gracia, Córdoba. Institución acreditada en calidad y seguridad del paciente.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Institución</h4>
+        <ul>
+          <li><a href="aterym-calidad.html">Calidad y seguridad</a></li>
+          <li><a href="aterym-institucion.html">Equipo de profesionales</a></li>
+          <li><a href="aterym-institucion.html#instalaciones">Instalaciones</a></li>
+          <li><a href="https://aterym.com/2da-jornada-de-calidad/" target="_blank" rel="noopener">2da Jornada de Calidad</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://maps.google.com/?q=Brasil+151+Alta+Gracia" target="_blank" rel="noopener">Brasil 151, Alta Gracia</a></li>
+          <li><a href="tel:+543547429304">3547 429 304</a></li>
+          <li><a href="tel:+543515649322">3515 649 322</a></li>
+          <li><a href="mailto:info@aterym.com">info@aterym.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Documentos</h4>
+        <ul>
+          <li><a href="https://aterym.com/wp-content/uploads/2026/03/aterym_codigo_de_etica_2021.pdf.pdf" target="_blank" rel="noopener">Código de Ética</a></li>
+          <li><a href="https://aterym.com/wp-content/uploads/2026/03/Derechos-y-Deberes-de-los-pacientes-Aterym-Alta-Gracia-1.pdf" target="_blank" rel="noopener">Derechos y deberes del paciente</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-itaes">
+      <img src="https://aterym.com/wp-content/uploads/2025/12/logo-itaes.png" alt="ITAES">
+      <p>Institución acreditada en calidad y seguridad del paciente</p>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Aterym Alta Gracia · Córdoba, Argentina</div>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/aterymnefrologia" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.linkedin.com/company/81579909/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://www.instagram.com/aterymnefrologia/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('visible')), {threshold:.1, rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.meta-card,.what-stat,.gal-item,.doc-card,.acred-badge,.video-frame').forEach(el => { el.classList.add('fade-in'); io.observe(el); });
+
+document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('mobile-show')));
+</script>
+</body>
+</html>
